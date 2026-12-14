@@ -1,0 +1,5 @@
+id = "hello-javascript"
+version = "1.0.0"
+kinds = ["example.hello-javascript"]
+hosts = ["postman-echo.com"]
+http_credential = true
