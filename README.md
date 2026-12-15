@@ -20,7 +20,7 @@ Other languages:
   (`extraFields`), plus Wormation runtime expressions (`{{ $json.* }}`).
 - **Dynamic output ports:** `outputPorts` returns `["main"]` by default and
   `["main", "unnamed"]` when **Route unnamed items separately** is enabled.
-- **Host logging:** `log("info", ...)` from `rustmation:node/host@0.2.0` emits
+- **Host logging:** `log("info", ...)` from `wormation:node/host@0.2.0` emits
   structured info logs during execution.
 - **Postman Echo & dummy HTTP credential:** `manifest.toml` requests
   `hosts = ["postman-echo.com"]` and `http_credential = true`. The node works
@@ -102,7 +102,7 @@ pipeline instead of unsigned GitHub releases.
 Prerequisites: Node.js 26 with `npm`/`npx` (`build.sh` runs
 `@bytecodealliance/jco@1.43.0` with `--disable all`), Python 3.11+, and
 `wormation-server` on `PATH` (or `WORMATION_SERVER=/abs/path/to/wormation-server`).
-Tested with Wormation 0.15.0, WIT `rustmation:node@0.2.0`.
+Use a packer, CI verifier and runtime supporting `wormation:node@0.2.0`.
 
 ```sh
 sh build.sh
@@ -120,9 +120,9 @@ cli="${WORMATION_SERVER:-wormation-server}"
 "$cli" plugin pack \
   --manifest manifest.toml \
   --component plugin.wasm \
-  --output hello-javascript-1.0.0.wormation-plugin
+  --output hello-javascript-1.1.0.wormation-plugin
 
-"$cli" plugin test hello-javascript-1.0.0.wormation-plugin \
+"$cli" plugin test hello-javascript-1.1.0.wormation-plugin \
   --items items.json \
   --config config.json
 ```
