@@ -79,8 +79,9 @@ update these identifiers together before your first release:
 4. If your plugin needs no outbound HTTP calls or credentials, set `hosts = []`
    and `http_credential = false` in `manifest.toml` and remove the Postman Echo
    helper.
-5. Reset `version = "1.0.0"` in `manifest.toml`. Keep `wit/node.wit` aligned
-   with the target Wormation host.
+5. Reset `version = "1.0.0"` in `manifest.toml`. Keep the pinned
+   [SDK](https://github.com/wormation/plugin-sdk), `package-lock.json`
+   and `sdk-wit.sha256` aligned with the target host.
 6. Replace `assets/hello.svg` with your own plain SVG icon, or remove `icon`
    and `[icons]` from `manifest.toml` and use a built-in icon name such as
    `message-square` in the descriptor.
@@ -119,7 +120,8 @@ sh build.sh
 python3 check.py
 ```
 
-`build.sh` bundles `guest.js` and `wit/node.wit` into `plugin.wasm` without
+`build.sh` installs dependencies with `npm ci`, verifies the SDK contract
+and bundles `guest.js` with `@wormation/plugin-sdk` into `plugin.wasm` without
 WASI imports. `check.py` verifies both `plugin.wasm` and a temporary package
 offline (defaults, rich fields, dynamic ports, hidden field handling, invalid
 configs, and denied HTTP). Initial compilation of the embedded JS runtime can
