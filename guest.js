@@ -1,4 +1,4 @@
-import { httpFetch, log } from "wormation:node/host@0.2.0";
+import { httpFetch, log } from "@wormation/plugin-sdk";
 
 const POSTMAN_ECHO_URL = "https://postman-echo.com/post";
 const MAX_ECHO_ITEMS = 10;

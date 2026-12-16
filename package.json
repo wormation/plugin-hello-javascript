@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@wormation/plugin-sdk": "0.1.0"
+  },
+  "devDependencies": {
+    "@bytecodealliance/jco": "1.43.0",
+    "esbuild": "0.25.12"
+  }
+}
