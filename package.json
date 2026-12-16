@@ -2,7 +2,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@wormation/plugin-sdk": "https://codeload.github.com/wormation/plugin-sdk/tar.gz/2b893f1a398250a13107530b93f6a823414d465b"
+    "@wormation/plugin-sdk": "0.1.0"
   },
   "devDependencies": {
     "@bytecodealliance/jco": "1.43.0",
