@@ -35,7 +35,7 @@ Other languages:
 
 ## Try the prebuilt release
 
-1. Download `hello-javascript-1.2.0.wormation-plugin` from
+1. Download `hello-javascript-1.3.0.wormation-plugin` from
    [GitHub Releases](https://github.com/wormation/plugin-hello-javascript/releases).
 2. In your Wormation tenant, open **Admin settings → Plugins → Upload package**
    and select the `.wormation-plugin` file (not a raw `.wasm` file).
@@ -86,6 +86,19 @@ update these identifiers together before your first release:
    and `[icons]` from `manifest.toml` and use a built-in icon name such as
    `message-square` in the descriptor.
 
+## Try the optional 0.3 clock
+
+With an extended host and SDK 0.2.0, `sh build.sh clock` selects the
+`plugin-v3` world and verifies `clock-wit.sha256`. `clock.js` returns host
+UTC milliseconds with each input's original index. Keep `clock.toml` in
+sync with its descriptor. The default Hello build still uses the 0.2 world.
+
+```sh
+sh build.sh clock
+"$WORMATION_SERVER" plugin pack --manifest clock.toml --component clock.wasm --output clock.wormation-plugin
+"$WORMATION_SERVER" plugin test clock.wormation-plugin --items items.json
+```
+
 ## Release on GitHub without a local compiler
 
 This repository includes `.github/workflows/ci.yml` (read-only checks on
@@ -132,9 +145,9 @@ cli="${WORMATION_SERVER:-wormation-server}"
 "$cli" plugin pack \
   --manifest manifest.toml \
   --component plugin.wasm \
-  --output hello-javascript-1.2.0.wormation-plugin
+  --output hello-javascript-1.3.0.wormation-plugin
 
-"$cli" plugin test hello-javascript-1.2.0.wormation-plugin \
+"$cli" plugin test hello-javascript-1.3.0.wormation-plugin \
   --items items.json \
   --config config.json
 ```
