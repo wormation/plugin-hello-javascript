@@ -18,6 +18,8 @@ Other languages:
   (`greeting` with `showIf`), `text` (`note`), `number` (`repeat`, `1..=5`),
   `boolean` (`uppercase`, `splitUnnamed`, `callPostmanEcho`), and `keyValue`
   (`extraFields`), plus Wormation runtime expressions (`{{ $json.* }}`).
+  `guest.js` builds and serializes the form once at module scope using
+  `@wormation/plugin-sdk/forms` from SDK 0.3.0.
 - **Dynamic output ports:** `outputPorts` returns `["main"]` by default and
   `["main", "unnamed"]` when **Route unnamed items separately** is enabled.
 - **Host logging:** `log("info", ...)` from `wormation:node/host@0.2.0` emits
@@ -35,7 +37,7 @@ Other languages:
 
 ## Try the prebuilt release
 
-1. Download `hello-javascript-1.3.0.wormation-plugin` from
+1. Download `hello-javascript-1.4.0.wormation-plugin` from
    [GitHub Releases](https://github.com/wormation/plugin-hello-javascript/releases).
 2. In your Wormation tenant, open **Admin settings → Plugins → Upload package**
    and select the `.wormation-plugin` file (not a raw `.wasm` file).
@@ -120,6 +122,13 @@ pipeline instead of unsigned GitHub releases.
 
 ## Build, test and pack locally
 
+With [just](https://just.systems/), run `just package` to build and write
+`<id>-<version>.wormation-plugin` in the repository root using `manifest.toml`.
+Run `just build` for WASM only, `just test` for standard checks, or
+`just validate` for the full suite. Run `just` to list recipes.
+The recipes look for `WORMATION_SERVER`, then `wormation-server` on `PATH`,
+then `../wormation/target/debug/wormation-server`.
+
 Prerequisites: Node.js 26 with `npm`/`npx` (`build.sh` runs
 `@bytecodealliance/jco@1.43.0` with `--disable all`), Python 3.11+, and
 `wormation-server` on `PATH` (or `WORMATION_SERVER=/abs/path/to/wormation-server`).
@@ -145,9 +154,9 @@ cli="${WORMATION_SERVER:-wormation-server}"
 "$cli" plugin pack \
   --manifest manifest.toml \
   --component plugin.wasm \
-  --output hello-javascript-1.3.0.wormation-plugin
+  --output hello-javascript-1.4.0.wormation-plugin
 
-"$cli" plugin test hello-javascript-1.3.0.wormation-plugin \
+"$cli" plugin test hello-javascript-1.4.0.wormation-plugin \
   --items items.json \
   --config config.json
 ```
