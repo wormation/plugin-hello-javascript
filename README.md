@@ -88,9 +88,58 @@ update these identifiers together before your first release:
    and `[icons]` from `manifest.toml` and use a built-in icon name such as
    `message-square` in the descriptor.
 
+## Return HTTP data as workflow items
+
+Hello 1.4.0 still adds `message` and optional `echo` to each input. Its
+ports, grants and settings are unchanged. The separate
+[HTTP example](examples/http-items.js) shows how to build a read-only
+integration in the same `plugin` world. In your own copy, use its
+`configSchema` and `execute` in `guest.js`, declare one static `main` output
+and replace the example URL and manifest host with your service. The worker
+injects credentials and redacts replies. Keep tokens out of requests you
+construct in the guest.
+
+The example sends one GET per integer `id`. By default the next node can
+read `{{ $json.id }}` directly. An object keeps all its fields (including
+`body`, `status` and `headers`). A top-level list splits once, in order:
+
+```json
+[{"id":1},2,null,[3],2]
+```
+
+becomes these `main` items:
+
+```json
+[{"id":1},{"value":2},{"value":null},{"value":[3]},{"value":2}]
+```
+
+`[]` emits no items and skips downstream work. A top-level `null` or missing
+body emits `[{}]`. Scalars, including `false`, `0` and `""`, keep their
+value under `value`. Enable **Raw data (full response)** (`useRawData: true`)
+to get one `{status, headers, body}` per successful request, even for `[]`.
+The checkbox defaults to off. Invalid flags fail before any request.
+
+The example stops on a failed request, non-2xx status, malformed JSON or
+overflow. It allows up to 10 requests, 100,000 items and 16 MiB of serialized
+UTF-8 output per run. Host limits also apply, including 2 MiB per reply.
+Run the [fixtures](examples/http-items.json) offline with Node.js 26:
+
+```sh
+npm ci
+node --experimental-test-module-mocks --test examples/http-items.test.js
+```
+
+If you change an existing integration from full responses to direct items,
+release a new major version for a stable package (a new minor for 0.x).
+Keep the previous version, grants and credentials enabled for pinned runs.
+Upgrade a draft, change `{{ $json.body.id }}` to `{{ $json.id }}` or select
+full responses, then reopen the draft and check downstream action counts
+with lists and empty results before publishing. To roll back, restore the
+previous revision without replaying writes.
+
 ## Try the optional 0.3 clock
 
-With an extended host and SDK 0.2.0, `sh build.sh clock` selects the
+With an extended host and SDK 0.3.0, `sh build.sh clock` selects the
 `plugin-v3` world and verifies `clock-wit.sha256`. `clock.js` returns host
 UTC milliseconds with each input's original index. Keep `clock.toml` in
 sync with its descriptor. The default Hello build still uses the 0.2 world.
@@ -142,9 +191,17 @@ sh build.sh
 python3 check.py
 ```
 
-`build.sh` installs dependencies with `npm ci`, verifies the SDK contract
+Leave `SDK_TARBALL` unset to use the locked npm release. `build.sh` installs
+dependencies with `npm ci`, verifies the SDK contract
 and bundles `guest.js` with `@wormation/plugin-sdk` into `plugin.wasm` without
-WASI imports. `check.py` verifies both `plugin.wasm` and a temporary package
+WASI imports. The SDK build module provides `witPath` for Hello and `witV3Path`
+for Clock. Compare `sdk-wit.sha256` and `clock-wit.sha256` with the
+[SDK release](https://github.com/wormation/plugin-sdk/releases/download/v0.3.0/release.json)
+and inspect each build with `wasm-tools component wit plugin.wasm` or
+`wasm-tools component wit clock.wasm`. Expect `wormation:node/node@0.2.0`
+and `wormation:node/node@0.3.0` respectively.
+
+`check.py` runs the mocked HTTP tests above, then verifies both `plugin.wasm` and a temporary package
 offline (defaults, rich fields, dynamic ports, hidden field handling, invalid
 configs, and denied HTTP). Initial compilation of the embedded JS runtime can
 take a minute on a debug host. To create a distributable package:
