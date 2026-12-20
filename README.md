@@ -37,7 +37,7 @@ Other languages:
 
 ## Try the prebuilt release
 
-1. Download `hello-javascript-1.4.0.wormation-plugin` from
+1. Download `hello-javascript-1.4.1.wormation-plugin` from
    [GitHub Releases](https://github.com/wormation/plugin-hello-javascript/releases).
 2. In your Wormation tenant, open **Admin settings → Plugins → Upload package**
    and select the `.wormation-plugin` file (not a raw `.wasm` file).
@@ -90,7 +90,7 @@ update these identifiers together before your first release:
 
 ## Return HTTP data as workflow items
 
-Hello 1.4.0 still adds `message` and optional `echo` to each input. Its
+Hello 1.4.1 still adds `message` and optional `echo` to each input. Its
 ports, grants and settings are unchanged. The separate
 [HTTP example](examples/http-items.js) shows how to build a read-only
 integration in the same `plugin` world. In your own copy, use its
@@ -211,9 +211,9 @@ cli="${WORMATION_SERVER:-wormation-server}"
 "$cli" plugin pack \
   --manifest manifest.toml \
   --component plugin.wasm \
-  --output hello-javascript-1.4.0.wormation-plugin
+  --output hello-javascript-1.4.1.wormation-plugin
 
-"$cli" plugin test hello-javascript-1.4.0.wormation-plugin \
+"$cli" plugin test hello-javascript-1.4.1.wormation-plugin \
   --items items.json \
   --config config.json
 ```

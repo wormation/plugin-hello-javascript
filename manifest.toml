@@ -1,5 +1,5 @@
 id = "hello-javascript"
-version = "1.4.0"
+version = "1.4.1"
 icon = "plugin:hello"
 kinds = ["example.hello-javascript"]
 hosts = ["postman-echo.com"]
