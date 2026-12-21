@@ -1,9 +1,14 @@
+# Keep the package ID stable. Give each new upload its own release version.
 id = "hello-javascript"
-version = "1.4.1"
-icon = "plugin:hello"
-kinds = ["example.hello-javascript"]
-hosts = ["postman-echo.com"]
-http_credential = true
+version = "2.0.0"
 
-[icons]
-hello = "assets/hello.svg"
+# List every kind returned by descriptors() in guest.js. The default plugin
+# protocol (0.2.0) needs no protocol or execution settings.
+kinds = ["example.hello-javascript"]
+
+# This transform runs offline. It needs no HTTP destinations or credentials.
+hosts = []
+http_credential = false
+
+# Use the same built-in icon as the node in guest.js.
+icon = "message-square"
