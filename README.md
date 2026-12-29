@@ -20,7 +20,7 @@ sh build.sh
 
 [build.sh](build.sh) installs the locked dependencies, checks the SDK interface
 and compiles [guest.js](guest.js) into `plugin.wasm`. The
-[Wormation SDK 0.4.0](https://github.com/wormation/plugin-sdk/releases/tag/v0.4.0)
+[Wormation SDK 0.12.0](https://github.com/wormation/plugin-sdk/releases/tag/v0.12.0)
 uses protocol `0.2.0` for this node.
 
 To run it locally, put `wormation-server` (0.26+) on `PATH` or set
@@ -79,7 +79,7 @@ all recipes.
    offline nodes.
 
 When upgrading the SDK, compare `sdk-wit.sha256` with the `sha256` in the
-[SDK release manifest](https://github.com/wormation/plugin-sdk/releases/download/v0.4.0/release.json)
+[SDK release manifest](https://github.com/wormation/plugin-sdk/releases/download/v0.12.0/release.json)
 for your version. Run `wasm-tools component wit plugin.wasm` to verify the
 export is `wormation:node/node@0.2.0`.
 
